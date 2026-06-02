@@ -1,0 +1,4 @@
+{
+  "kube_state_metrics_chart_version": "7.2.2",
+  "argocd_namespace": "psk-system"
+}
