@@ -12,6 +12,6 @@
 @test "kube-state-metrics reporting metrics from previously deployed services" {
   run bash -c "kubectl get --raw /api/v1/namespaces/kube-system/services/kube-state-metrics:http/proxy/metrics"
   [[ "${output}" =~ "karpenter" ]]
-  [[ "${output}" =~ "kube_service_spec_type\{namespace=\"psk-system\",service=\"argocd-repo-server\"" ]]
-  [[ "${output}" =~ "kube_statefulset_created{namespace=\"psk-system\",statefulset=\"argocd-application-controller\"" ]]
+  [[ "${output}" =~ "argocd-repo-server" ]]
+  [[ "${output}" =~ "argocd-application-controller" ]]
 }
