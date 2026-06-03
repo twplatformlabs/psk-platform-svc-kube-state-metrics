@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 source bash-functions.sh
 
 cluster_role=$1
@@ -11,7 +12,7 @@ argocd_namespace=$(jq -er .argocd_namespace environments/$cluster_role.json)
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
 trivyScan "prometheus-community/kube-state-metrics" "kube-state-metrics" \
-          "$kube_state_metrics_chart_version"
+          "$kube_state_metrics_chart_version" \
           "deploy-templates/default-values.yaml"
 
 mkdir deploy-files
