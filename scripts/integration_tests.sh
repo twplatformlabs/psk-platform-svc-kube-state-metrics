@@ -14,4 +14,4 @@ kube_state_metrics_chart_version=$(jq -er .kube_state_metrics_chart_version envi
 validate_argocore_helm_app_resource "$argocd_namespace" "kube-state-metrics" "$kube_state_metrics_chart_version"
 
 # run basic smoketest for service health
-bats test/kube-state-metrics-service-check.bats
+bats test/kube-state-metrics-service-checks.bats
